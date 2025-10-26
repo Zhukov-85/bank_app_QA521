@@ -7,6 +7,13 @@ import requests
 
 
 def get_operations_url(url):
+    """
+    Функция которая отвечает за получение данных по переданному url-адресу
+    :param url:
+        str - строка с адресом ресурса
+    :return:
+        tuple - (полученные данные либо NONE, Статус код запроса)
+    """
     try:
         response = requests.get(url)
         if response.status_code == 200:
