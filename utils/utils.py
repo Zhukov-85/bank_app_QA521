@@ -65,6 +65,31 @@ def get_operations_sort_num(operations_from, operations_num=5, order='1'):
     return operations_sort_num
 
 
+def get_operations_formatted(operations_sort_num):
+    operations_formatted = []
+    for operation in operations_sort_num:
+        date = datetime.strptime(operation['date'], "%Y-%m-%dT%H:%M:%S.%f").strftime('%d.%m.%Y - %H:%M:%S')
+        description = operation['description']
+        payer = operation['from'].split()
+        payment_type = payer.pop(-1)
+        if payer[0] == 'Счет':
+            payment_type = f'**{payment_type[-4:]}'
+        else:
+            payment_type = f'{payment_type[:4]} {payment_type[4:6]}** **** {payment_type[-4]}'
+        payer = ' '.join(payer)
+        recipient_account = operation['to'].split()
+        if len(recipient_account) == 2:
+            recipient = f'{operation['to'].split()[0]} **{operation['to'][-4:]}'
+        else:
+            recipient = f' {operation['to'].split()[0]} {operation['to'].split()[1]} **{operation['to'][-4:]}'
+
+        operation_amount = f'{operation['operationAmount']['amount']} {operation['operationAmount']['currency']['name']}'
+        operations_formatted.append(
+            f'{date}\n{description}\n{payer} {payment_type}->{recipient}\n{operation_amount}\n'
+        )
+    return operations_formatted
+
+
 if __name__ == '__main__':
     OPERATIONS_URL = "https://www.jsonkeeper.com/b/VK9M"
     # data, status = get_operations_url(OPERATIONS_URL)
@@ -74,5 +99,6 @@ if __name__ == '__main__':
     operations_executed_ = get_operations_executed(operations_all_)
     operations_from_ = get_operations_from(operations_executed_)
     print(len(operations_all_), len(operations_executed_), len(operations_from_))
-    operations_sort_num_ = get_operations_sort_num(operations_from_, 3, '2')
-    print(operations_sort_num_)
+    operations_sort_num_ = get_operations_sort_num(operations_from_, 100, '2')
+    operations_formatted_ = get_operations_formatted(operations_sort_num_)
+    [print(operation) for operation in operations_formatted_]
