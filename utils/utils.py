@@ -38,10 +38,20 @@ def get_operations_local(filepath):
     return operations_all
 
 
+def get_operations_executed(operations_all):
+    operations_executed = []
+    for operation in operations_all:
+        if 'state' in operation:
+            if operation['state'] == 'EXECUTED':
+                operations_executed.append(operation)
+    return operations_executed
+
+
 if __name__ == '__main__':
     OPERATIONS_URL = "https://www.jsonkeeper.com/b/VK9M"
     # data, status = get_operations_url(OPERATIONS_URL)
     # filepath_ = write_operations_data('transactions', data)
     filepath_ = r"transactions\transactions.json"
     operations_all_ = get_operations_local(filepath_)
-    print(operations_all_)
+    operations_executed_ = get_operations_executed(operations_all_)
+    print(len(operations_all_), len(operations_executed_))
