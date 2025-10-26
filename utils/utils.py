@@ -55,6 +55,16 @@ def get_operations_from(operations_executed):
     return operations_from
 
 
+def get_operations_sort_num(operations_from, operations_num=5, order='1'):
+    if order == '1':
+        param = False
+    else:
+        param = True
+    operations_sort = sorted(operations_from, key=lambda operation: operation['date'], reverse=param)
+    operations_sort_num = operations_sort[:operations_num]
+    return operations_sort_num
+
+
 if __name__ == '__main__':
     OPERATIONS_URL = "https://www.jsonkeeper.com/b/VK9M"
     # data, status = get_operations_url(OPERATIONS_URL)
@@ -64,3 +74,5 @@ if __name__ == '__main__':
     operations_executed_ = get_operations_executed(operations_all_)
     operations_from_ = get_operations_from(operations_executed_)
     print(len(operations_all_), len(operations_executed_), len(operations_from_))
+    operations_sort_num_ = get_operations_sort_num(operations_from_, 3, '2')
+    print(operations_sort_num_)
