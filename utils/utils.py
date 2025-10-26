@@ -25,6 +25,14 @@ def get_operations_url(url):
         return None, f'INFO: ошибка status_code: requests.exceptions.JSONDecodeError'
 
 
+def write_operations_data(filepath, data):
+    with open(fr'transactions\{filepath}.json', 'w', encoding='utf-8') as fp:
+        json.dump(data, fp, ensure_ascii=False, indent=2)
+        print(fr'Данные записаны успешно! Путь к файлу: transactions\{filepath}.json')
+    return fr'transactions\{filepath}.json'
+
+
 if __name__ == '__main__':
     OPERATIONS_URL = "https://www.jsonkeeper.com/b/VK9M"
-    print(get_operations_url(OPERATIONS_URL))
+    data, status = get_operations_url(OPERATIONS_URL)
+    filepath_ = write_operations_data('transactions', data)

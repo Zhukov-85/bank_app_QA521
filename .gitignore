@@ -16,3 +16,6 @@ env/
 # Игнорировать папки для сборки
 node_modules/
 dist/
+
+# Файлы проекта
+utils/transactions/transactions.json
