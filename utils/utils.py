@@ -47,6 +47,14 @@ def get_operations_executed(operations_all):
     return operations_executed
 
 
+def get_operations_from(operations_executed):
+    operations_from = []
+    for operation in operations_executed:
+        if 'from' in operation:
+            operations_from.append(operation)
+    return operations_from
+
+
 if __name__ == '__main__':
     OPERATIONS_URL = "https://www.jsonkeeper.com/b/VK9M"
     # data, status = get_operations_url(OPERATIONS_URL)
@@ -54,4 +62,5 @@ if __name__ == '__main__':
     filepath_ = r"transactions\transactions.json"
     operations_all_ = get_operations_local(filepath_)
     operations_executed_ = get_operations_executed(operations_all_)
-    print(len(operations_all_), len(operations_executed_))
+    operations_from_ = get_operations_from(operations_executed_)
+    print(len(operations_all_), len(operations_executed_), len(operations_from_))
