@@ -88,17 +88,3 @@ def get_operations_formatted(operations_sort_num):
             f'{date}\n{description}\n{payer} {payment_type}->{recipient}\n{operation_amount}\n'
         )
     return operations_formatted
-
-
-if __name__ == '__main__':
-    OPERATIONS_URL = "https://www.jsonkeeper.com/b/VK9M"
-    # data, status = get_operations_url(OPERATIONS_URL)
-    # filepath_ = write_operations_data('transactions', data)
-    filepath_ = r"transactions\transactions.json"
-    operations_all_ = get_operations_local(filepath_)
-    operations_executed_ = get_operations_executed(operations_all_)
-    operations_from_ = get_operations_from(operations_executed_)
-    print(len(operations_all_), len(operations_executed_), len(operations_from_))
-    operations_sort_num_ = get_operations_sort_num(operations_from_, 100, '2')
-    operations_formatted_ = get_operations_formatted(operations_sort_num_)
-    [print(operation) for operation in operations_formatted_]
