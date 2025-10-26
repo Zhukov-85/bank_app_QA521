@@ -32,7 +32,16 @@ def write_operations_data(filepath, data):
     return fr'transactions\{filepath}.json'
 
 
+def get_operations_local(filepath):
+    with open(filepath, 'r', encoding='utf-8') as fp:
+        operations_all = json.load(fp)
+    return operations_all
+
+
 if __name__ == '__main__':
     OPERATIONS_URL = "https://www.jsonkeeper.com/b/VK9M"
-    data, status = get_operations_url(OPERATIONS_URL)
-    filepath_ = write_operations_data('transactions', data)
+    # data, status = get_operations_url(OPERATIONS_URL)
+    # filepath_ = write_operations_data('transactions', data)
+    filepath_ = r"transactions\transactions.json"
+    operations_all_ = get_operations_local(filepath_)
+    print(operations_all_)
